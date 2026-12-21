@@ -44,6 +44,16 @@ if database_url:
 else:
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
 
+# A small in-process cache avoids repeatedly calling the government API for identical searches.
+# Render currently runs one backend instance; use Redis if the service is scaled to multiple instances.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "mandimitra-market-price-cache",
+        "OPTIONS": {"MAX_ENTRIES": 1000},
+    }
+}
+
 AUTH_PASSWORD_VALIDATORS = []
 LANGUAGE_CODE = "en-in"
 TIME_ZONE = "Asia/Kolkata"
