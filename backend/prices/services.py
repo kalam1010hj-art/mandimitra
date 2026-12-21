@@ -22,10 +22,10 @@ class MarketDataError(Exception):
 def _build_session():
     """Create an HTTP session with limited retries for temporary upstream failures."""
     retry = Retry(
-        total=2,
-        connect=2,
-        read=2,
-        status=2,
+        total=0,
+        connect=0,
+        read=0,
+        status=0,
         backoff_factor=1,
         status_forcelist=(429, 500, 502, 503, 504),
         allowed_methods=frozenset(["GET"]),
@@ -81,7 +81,7 @@ def fetch_market_records(filters=None, limit=20, offset=0):
 
     try:
         with _build_session() as session:
-            response = session.get(API_URL, params=params, timeout=(8, 45))
+            response = session.get(API_URL, params=params, timeout=(5, 18))
             response.raise_for_status()
             payload = response.json()
     except requests.Timeout as exc:
