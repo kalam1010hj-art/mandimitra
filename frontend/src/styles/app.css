@@ -1,0 +1,68 @@
+@layer components {
+  .marketSection { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+  .sectionHeading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-block-end: 2rem; }
+  .eyebrow { color: var(--color-accent); font: 700 .72rem/1.2 var(--font-mono); letter-spacing: .12em; margin: 0 0 .8rem; }
+  .sectionHeading h2, .dataNote h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.05; margin: 0; text-wrap: balance; }
+  .sectionIntro { color: var(--color-muted); max-width: 62ch; line-height: 1.6; margin-block: .8rem 0; }
+  .liveBadge { border: 1px solid var(--color-border); border-radius: 99px; padding: .6rem .85rem; color: var(--color-muted); font-size: .78rem; white-space: nowrap; }
+  .liveBadge span { display: inline-block; width: .48rem; height: .48rem; background: #558b54; border-radius: 50%; margin-inline-end: .45rem; }
+  .filterPanel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; padding: 1.25rem; background: var(--bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+  .filterPanel label { display: grid; gap: .45rem; color: var(--color-muted); font-size: .75rem; font-weight: 650; }
+  .filterPanel input { width: 100%; min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: .78rem .8rem; background: var(--bg-canvas); color: var(--color-text); font: inherit; font-size: .88rem; }
+  .filterPanel input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  .filterActions { grid-column: 1 / -1; display: flex; gap: .8rem; align-items: center; }
+  .searchButton, .clearButton, .pagination button { border: 0; border-radius: 99px; padding: .75rem 1.15rem; font: inherit; font-size: .85rem; cursor: pointer; }
+  .searchButton { display: inline-flex; gap: .5rem; align-items: center; background: var(--color-accent); color: white; }
+  .clearButton { background: transparent; color: var(--color-muted); }
+  .metricStrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: 1.5rem 3.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--bg-surface); }
+  .metricItem { display: flex; align-items: center; gap: .85rem; padding: 1.15rem; min-width: 0; }
+  .metricItem + .metricItem { border-inline-start: 1px solid var(--color-border); }
+  .metricIcon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; flex: 0 0 auto; border-radius: 50%; background: var(--bg-elevated); color: var(--color-accent); }
+  .metricIcon svg { width: 1.1rem; height: 1.1rem; }
+  .metricText { display: grid; gap: .25rem; min-width: 0; }
+  .metricText small, .tableTopline p { color: var(--color-muted); font-size: .72rem; }
+  .metricText strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+  .tableTopline { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-block-end: 1rem; }
+  .tableTopline h3 { font: 500 1.55rem/1.1 var(--font-display); margin: 0; }
+  .tableTopline p { margin: .45rem 0 0; }
+  .recordCount { color: var(--color-muted); font: .75rem var(--font-mono); }
+  .tableWrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--bg-surface); }
+  table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: start; }
+  th { background: var(--bg-elevated); color: var(--color-muted); font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  th, td { padding: 1rem .9rem; border-block-end: 1px solid var(--color-border); white-space: nowrap; }
+  td { font-size: .84rem; font-variant-numeric: tabular-nums; }
+  td strong, td small { display: block; }
+  td small { margin-block-start: .3rem; color: var(--color-muted); font-size: .72rem; }
+  tbody tr:last-child td { border-block-end: 0; }
+  .modalColumn { color: var(--color-accent); }
+  .tableMessage { padding: 3rem 1rem; text-align: center; color: var(--color-muted); }
+  .pagination { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; color: var(--color-muted); font-size: .8rem; }
+  .pagination div { display: flex; gap: .5rem; }
+  .pagination button { display: grid; place-items: center; padding: .55rem; background: var(--bg-elevated); color: var(--color-text); }
+  .pagination button:disabled { opacity: .35; cursor: not-allowed; }
+  .errorPanel { display: flex; gap: .8rem; padding: 1rem; margin-block-end: 1rem; border: 1px solid #d9a5a0; border-radius: var(--radius-md); color: #8c3931; background: #fff6f4; }
+  .errorPanel p { margin: .25rem 0 0; font-size: .85rem; }
+  .dataNote { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--bg-elevated); border-radius: var(--radius-lg); margin-block: 1rem 5rem; }
+  .dataNoteIcon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--bg-surface); color: var(--color-accent); }
+  .dataNote p:not(.eyebrow) { max-width: 70ch; color: var(--color-muted); line-height: 1.7; }
+  .dataNote small { color: var(--color-muted); font: .68rem/1.5 var(--font-mono); overflow-wrap: anywhere; }
+  .siteFooter { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1.5rem; border-block-start: 1px solid var(--color-border); color: var(--color-muted); font-size: .75rem; }
+  .siteFooter a { color: var(--color-accent); text-decoration: none; }
+  @media (max-width: 850px) {
+    .filterPanel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metricStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metricItem:nth-child(3) { border-inline-start: 0; border-block-start: 1px solid var(--color-border); }
+    .metricItem:nth-child(4) { border-block-start: 1px solid var(--color-border); }
+  }
+  @media (max-width: 600px) {
+    .sectionHeading, .tableTopline { align-items: start; flex-direction: column; }
+    .liveBadge { align-self: start; }
+    .filterPanel { grid-template-columns: 1fr; }
+    .filterActions { grid-column: auto; }
+    .metricItem { padding: .85rem; gap: .55rem; }
+    .metricText strong { font-size: 1rem; }
+    .metricText small { font-size: .65rem; }
+    .dataNote { grid-template-columns: 1fr; }
+    .siteFooter { flex-direction: column; }
+  }
+}
