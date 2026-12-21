@@ -1,20 +1,62 @@
 # MandiMitra
 
-MandiMitra helps farmers explore daily wholesale crop prices across Indian agricultural markets.
+MandiMitra is a farmer-focused mandi price explorer for India. It reads reported daily wholesale crop prices from the Government of India's Open Government Data (OGD) platform / AGMARKNET dataset.
+
+## Current features
+- Search mandi prices by state, district, market, commodity, variety and grade.
+- Show minimum, maximum and modal price per quintal with the reported arrival date.
+- Paginate government records and show source provenance.
+- Responsive editorial-style interface with a Telangana-first default filter.
+- Explicit error states when the API key is missing or the upstream service is unavailable. No fabricated/demo prices.
 
 ## Stack
-- React, Vite, React Router, Axios, CSS Modules, Recharts, Lucide
-- Django and Django REST Framework
-- PostgreSQL-ready backend
-- Government of India OGD / AGMARKNET mandi price dataset
+- Frontend: React, Vite, React Router, Axios, CSS Modules, Lucide React
+- Backend: Django, Django REST Framework
+- Database: SQLite for local development; PostgreSQL-ready through DATABASE_URL
+- Source: data.gov.in resource `9ef84268-d588-465a-a308-a864a43d0070`
 
-## Live data setup
-Create an API key at https://data.gov.in/ and set DATA_GOV_API_KEY in backend/.env. The app uses resource 9ef84268-d588-465a-a308-a864a43d0070 (Current Daily Price of Various Commodities from Various Markets).
+## Run locally
 
-No sample or fabricated prices are shown. If the government API is unavailable or credentials are missing, the app displays an error state.
+### 1. Backend
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
 
-## Local development
-Backend: cd backend, create a virtual environment, pip install -r requirements.txt, python manage.py migrate, python manage.py runserver.
-Frontend: cd frontend, npm install, npm run dev.
+Create a free API key at [data.gov.in](https://data.gov.in/) and put it in `backend/.env`:
+```env
+DATA_GOV_API_KEY=your-real-key
+DJANGO_DEBUG=True
+```
 
-The frontend defaults to http://127.0.0.1:8000/api. Set VITE_API_BASE_URL to override it. Deployment is intentionally deferred until implementation and tests are complete.
+Then run:
+```bash
+python manage.py check
+python manage.py test
+python manage.py runserver
+```
+
+API endpoints:
+- `GET /api/health/`
+- `GET /api/prices/?state=Telangana&commodity=Paddy&limit=30&offset=0`
+
+### 2. Frontend
+In another terminal:
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The default API base is `http://127.0.0.1:8000/api`. Set `VITE_API_BASE_URL` to override it.
+
+## Data integrity
+The source dataset reports mandi-level minimum, maximum and modal wholesale prices on a daily basis. Values are not guaranteed to be real-time quotes. Always check the arrival date and confirm the current rate with the market before selling. MandiMitra does not substitute sample data when the government API fails.
+
+## Validation and deployment
+GitHub Actions runs a frontend production build and backend checks/tests on pushes and pull requests. Deployment is intentionally deferred until the application is tested with a valid data.gov.in API key and the user approves deployment.
