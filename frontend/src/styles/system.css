@@ -1,0 +1,157 @@
+@layer reset, base, tokens, components, utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap");
+
+@layer reset {
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html { min-width: 20rem; scroll-behavior: smooth; }
+
+  body, h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+
+  button, input, select, textarea { color: inherit; font: inherit; }
+
+  button { cursor: pointer; }
+
+  img, svg, video { display: block; max-inline-size: 100%; }
+
+  a { color: inherit; text-decoration: none; }
+
+  table { border-collapse: collapse; border-spacing: 0; }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "DM Mono", ui-monospace, monospace;
+
+    --bg-canvas: oklch(97.5% 0.012 105);
+    --bg-surface: oklch(99.2% 0.006 105);
+    --bg-elevated: oklch(100% 0 0);
+    --bg-muted: oklch(94.5% 0.018 112);
+    --ink-primary: oklch(25% 0.035 155);
+    --ink-secondary: oklch(43% 0.025 150);
+    --ink-muted: oklch(59% 0.022 145);
+    --brand-primary: oklch(39% 0.075 151);
+    --brand-strong: oklch(31% 0.075 151);
+    --brand-soft: oklch(91% 0.045 130);
+    --brand-highlight: oklch(79% 0.105 112);
+    --accent-earth: oklch(67% 0.095 65);
+    --status-positive: oklch(48% 0.105 145);
+    --status-warning: oklch(67% 0.12 75);
+    --status-danger: oklch(53% 0.13 28);
+
+    --border-hairline: oklch(88% 0.014 130);
+    --border-subtle: oklch(92% 0.012 130);
+    --border-strong: oklch(77% 0.025 140);
+
+    --radius-sm: 0.55rem;
+    --radius-md: 0.9rem;
+    --radius-lg: 1.35rem;
+    --radius-pill: 999px;
+
+    --space-section: clamp(4.5rem, 8vw, 8rem);
+    --content-wide: 80rem;
+    --content-reading: 68ch;
+
+    --ease-out-damped: cubic-bezier(0.2, 0.75, 0.25, 1);
+    --ease-standard: cubic-bezier(0.2, 0.65, 0.3, 1);
+    --duration-fast: 160ms;
+    --duration-medium: 240ms;
+
+    --shadow-tinted: 0 1.25rem 3rem -2rem oklch(34% 0.06 145 / 0.22);
+    --focus-ring: 0 0 0 3px oklch(72% 0.12 125 / 0.42);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg-canvas: oklch(18% 0.022 150);
+    --bg-surface: oklch(22% 0.025 150);
+    --bg-elevated: oklch(25% 0.026 150);
+    --bg-muted: oklch(28% 0.03 148);
+    --ink-primary: oklch(93% 0.015 110);
+    --ink-secondary: oklch(77% 0.02 130);
+    --ink-muted: oklch(64% 0.02 135);
+    --brand-primary: oklch(76% 0.09 132);
+    --brand-strong: oklch(83% 0.09 132);
+    --brand-soft: oklch(31% 0.045 145);
+    --brand-highlight: oklch(77% 0.11 112);
+    --accent-earth: oklch(75% 0.09 68);
+    --status-positive: oklch(74% 0.11 145);
+    --status-warning: oklch(79% 0.12 78);
+    --status-danger: oklch(72% 0.13 28);
+    --border-hairline: oklch(36% 0.025 145);
+    --border-subtle: oklch(31% 0.022 145);
+    --border-strong: oklch(45% 0.03 145);
+    --shadow-tinted: 0 1.25rem 3rem -2rem oklch(5% 0.02 150 / 0.5);
+    --focus-ring: 0 0 0 3px oklch(75% 0.1 130 / 0.35);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg-canvas: oklch(18% 0.022 150);
+      --bg-surface: oklch(22% 0.025 150);
+      --bg-elevated: oklch(25% 0.026 150);
+      --bg-muted: oklch(28% 0.03 148);
+      --ink-primary: oklch(93% 0.015 110);
+      --ink-secondary: oklch(77% 0.02 130);
+      --ink-muted: oklch(64% 0.02 135);
+      --brand-primary: oklch(76% 0.09 132);
+      --brand-strong: oklch(83% 0.09 132);
+      --brand-soft: oklch(31% 0.045 145);
+      --brand-highlight: oklch(77% 0.11 112);
+      --accent-earth: oklch(75% 0.09 68);
+      --status-positive: oklch(74% 0.11 145);
+      --status-warning: oklch(79% 0.12 78);
+      --status-danger: oklch(72% 0.13 28);
+      --border-hairline: oklch(36% 0.025 145);
+      --border-subtle: oklch(31% 0.022 145);
+      --border-strong: oklch(45% 0.03 145);
+      --shadow-tinted: 0 1.25rem 3rem -2rem oklch(5% 0.02 150 / 0.5);
+      --focus-ring: 0 0 0 3px oklch(75% 0.1 130 / 0.35);
+    }
+  }
+}
+
+@layer base {
+  :root { font-family: var(--font-sans); font-synthesis: none; text-rendering: optimizeLegibility; }
+  body {
+    min-block-size: 100vh;
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-size: clamp(0.94rem, 0.9rem + 0.12vw, 1rem);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.06; text-wrap: balance; }
+  p { max-inline-size: var(--content-reading); }
+  ::selection { background: var(--brand-highlight); color: var(--brand-strong); }
+  :focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; box-shadow: var(--focus-ring); }
+  :where(button, a, input, select, textarea) { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+  .site-container { inline-size: min(calc(100% - 2.5rem), var(--content-wide)); margin-inline: auto; }
+  .section-space { padding-block: var(--space-section); }
+  .reading-width { max-inline-size: var(--content-reading); }
+  .eyebrow { color: var(--brand-primary); font: 500 0.7rem/1.3 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  .metric { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+  .hairline-top { border-block-start: 1px solid var(--border-hairline); }
+  .hairline-bottom { border-block-end: 1px solid var(--border-hairline); }
+}
+
+@layer utilities {
+  .u-muted { color: var(--ink-muted); }
+  .u-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .u-balance { text-wrap: balance; }
+  .u-visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
